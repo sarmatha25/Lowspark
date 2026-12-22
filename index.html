@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f7f2">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Lowspark">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icons/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <title>Lowspark — A little more care at every meal</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #20342d;
+      --muted: #68766e;
+      --green: #315d49;
+      --green-dark: #244936;
+      --green-soft: #e8efe8;
+      --cream: #f8f7f2;
+      --white: #fffefa;
+      --line: #e7e7df;
+      --coral: #c96e57;
+      --shadow: 0 12px 34px rgba(38, 58, 46, .07);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.55;
+    }
+
+    button, input { font: inherit; }
+    button { color: inherit; }
+    a { color: inherit; text-decoration: none; }
+
+    .shell {
+      width: min(1140px, calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    .site-header {
+      background: rgba(255, 254, 250, .92);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 22px;
+      font-weight: 750;
+      letter-spacing: -.7px;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: var(--green);
+      color: white;
+    }
+
+    .brand-mark svg { width: 23px; height: 23px; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      color: #46584f;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--green); }
+
+    .install-button {
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border: 0;
+      border-radius: 13px;
+      background: var(--green);
+      color: white;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .install-button:hover { background: var(--green-dark); }
+    .install-button svg { width: 18px; height: 18px; }
+    .install-message { margin: 0 auto; padding: 0 0 12px; color: var(--green-dark); font-size: 15px; }
+
+    main { padding: 35px 0 62px; }
+
+    .hero {
+      min-height: 282px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      padding: 42px 52px;
+      border-radius: 28px;
+      background: #e9efe6;
+    }
+
+    .hero-copy { position: relative; z-index: 1; max-width: 610px; }
+
+    .eyebrow {
+      margin: 0 0 9px;
+      color: var(--green);
+      font-size: 14px;
+      font-weight: 750;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      max-width: 570px;
+      margin-bottom: 13px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(34px, 4.1vw, 49px);
+      font-weight: 500;
+      letter-spacing: -1.5px;
+      line-height: 1.12;
+    }
+
+    .hero-copy > p:last-child {
+      max-width: 540px;
+      margin-bottom: 0;
+      color: #53665b;
+      font-size: 18px;
+    }
+
+    .hero-art {
+      position: absolute;
+      right: 5%;
+      top: 50%;
+      width: 220px;
+      height: 220px;
+      display: grid;
+      place-items: center;
+      transform: translateY(-50%);
+    }
+
+    .hero-art::before, .hero-art::after {
+      position: absolute;
+      content: "";
+      border: 1px solid rgba(49, 93, 73, .13);
+      border-radius: 50%;
+    }
+
+    .hero-art::before { inset: 0; }
+    .hero-art::after { inset: 17px; }
+
+    .hero-bowl {
+      width: 145px;
+      height: 145px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #fffefa;
+      box-shadow: 0 14px 34px rgba(46, 76, 56, .12);
+      font-size: 73px;
+    }
+
+    .welcome-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 22px 2px 29px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .welcome-line strong { color: var(--ink); }
+    .welcome-line .sun { color: #d48b4c; font-size: 19px; }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .section-heading h2 {
+      margin-bottom: 3px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 31px;
+      font-weight: 500;
+      letter-spacing: -.6px;
+      line-height: 1.2;
+    }
+
+    .section-heading p { margin-bottom: 0; color: var(--muted); font-size: 16px; }
+
+    .meal-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      margin-bottom: 18px;
+    }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 9px; }
+
+    .filter-button {
+      min-height: 45px;
+      padding: 9px 17px;
+      border: 1px solid #e2e5dd;
+      border-radius: 999px;
+      background: var(--white);
+      color: #53635a;
+      cursor: pointer;
+      font-weight: 650;
+      transition: background .15s ease, color .15s ease, border-color .15s ease;
+    }
+
+    .filter-button:hover { border-color: #a7b8a9; }
+    .filter-button[aria-pressed="true"] {
+      border-color: var(--green);
+      background: var(--green);
+      color: white;
+    }
+
+    .saved-filter { display: inline-flex; align-items: center; gap: 8px; }
+    .saved-filter svg { width: 17px; height: 17px; }
+
+    .meal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 17px;
+    }
+
+    .meal-card {
+      min-height: 210px;
+      padding: 21px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--white);
+      box-shadow: 0 3px 12px rgba(38, 58, 46, .025);
+    }
+
+    .meal-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .meal-icon {
+      width: 53px;
+      height: 53px;
+      display: grid;
+      place-items: center;
+      border-radius: 17px;
+      background: #f2f2e8;
+      font-size: 29px;
+    }
+
+    .heart-button {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: transparent;
+      color: #7a857d;
+      cursor: pointer;
+      transition: background .15s ease, color .15s ease, transform .15s ease;
+    }
+
+    .heart-button:hover { transform: scale(1.06); background: #fff2ef; color: var(--coral); }
+    .heart-button[aria-pressed="true"] { border-color: #f4dfd9; background: #fff2ef; color: #b75440; }
+    .heart-button svg { width: 20px; height: 20px; }
+
+    .meal-card h3 {
+      margin: 13px 0 3px;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -.3px;
+    }
+
+    .meal-description { margin-bottom: 15px; color: var(--muted); font-size: 15px; }
+
+    .meal-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 15px;
+      color: #617066;
+      font-size: 14px;
+    }
+
+    .salt-badge {
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: #315d49;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      padding: 34px 20px;
+      border: 1px dashed #cdd5ca;
+      border-radius: 18px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .support-grid {
+      display: grid;
+      grid-template-columns: 1.04fr .96fr;
+      gap: 20px;
+      margin-top: 39px;
+      scroll-margin-top: 24px;
+    }
+
+    .support-card {
+      padding: 25px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--white);
+    }
+
+    .support-card h2 {
+      margin-bottom: 5px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 26px;
+      font-weight: 500;
+      letter-spacing: -.5px;
+    }
+
+    .card-intro { margin-bottom: 19px; color: var(--muted); font-size: 15px; }
+
+    .tip-list { display: grid; gap: 12px; }
+
+    .tip {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+    }
+
+    .tip-icon {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      flex: 0 0 auto;
+      place-items: center;
+      border-radius: 13px;
+      background: #f2f2e8;
+      font-size: 20px;
+    }
+
+    .tip p { margin: 0; color: #53635a; font-size: 15px; }
+    .tip strong { display: block; margin-bottom: 1px; color: var(--ink); font-size: 16px; }
+
+    .grocery-form {
+      display: flex;
+      gap: 9px;
+      margin-bottom: 15px;
+    }
+
+    .grocery-input {
+      width: 100%;
+      min-width: 0;
+      min-height: 48px;
+      padding: 10px 13px;
+      border: 1px solid #dfe3da;
+      border-radius: 12px;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .grocery-input::placeholder { color: #858f87; }
+    .grocery-input:focus { outline: 3px solid rgba(49, 93, 73, .17); border-color: var(--green); }
+
+    .add-button {
+      min-width: 92px;
+      min-height: 48px;
+      padding: 9px 16px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--green);
+      color: white;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .add-button:hover { background: var(--green-dark); }
+
+    .grocery-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+
+    .grocery-item {
+      min-height: 43px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 9px;
+      border-radius: 10px;
+      color: #45574c;
+      cursor: pointer;
+    }
+
+    .grocery-item:hover { background: #f6f6f0; }
+
+    .grocery-item input {
+      width: 21px;
+      height: 21px;
+      flex: 0 0 auto;
+      accent-color: var(--green);
+      cursor: pointer;
+    }
+
+    .grocery-item input:checked + span { color: #889188; text-decoration: line-through; }
+
+    .site-footer {
+      padding: 20px 0 30px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .site-footer p { margin: 0; }
+    :focus-visible { outline: 3px solid #779a7e; outline-offset: 3px; }
+
+    @media (max-width: 780px) {
+      .hero-art { right: 3%; width: 180px; height: 180px; }
+      .hero-bowl { width: 120px; height: 120px; font-size: 60px; }
+      .hero-copy { max-width: 62%; }
+      .meal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .support-grid { grid-template-columns: 1fr; }
+      .nav-links { gap: 17px; }
+      .nav { flex-wrap: wrap; padding-block: 10px; }
+      .nav-links { order: 3; width: 100%; justify-content: space-between; }
+      .install-button { order: 2; }
+    }
+
+    @media (max-width: 560px) {
+      body { font-size: 16px; }
+      .shell { width: min(100% - 30px, 460px); }
+      .nav { min-height: 68px; gap: 10px; }
+      .brand { font-size: 20px; }
+      .brand-mark { width: 37px; height: 37px; }
+      .nav-links { gap: 12px; font-size: 14px; }
+      main { padding-top: 20px; }
+      .hero { min-height: 280px; align-items: flex-start; padding: 28px 24px; border-radius: 22px; }
+      .hero-copy { max-width: 100%; }
+      .hero-copy > p:last-child { max-width: 88%; font-size: 16px; }
+      h1 { max-width: 340px; font-size: 36px; }
+      .hero-art { right: 1%; top: auto; bottom: -56px; width: 153px; height: 153px; transform: none; opacity: .6; }
+      .hero-bowl { width: 101px; height: 101px; font-size: 49px; }
+      .welcome-line { margin: 18px 2px 27px; font-size: 14px; }
+      .section-heading h2 { font-size: 28px; }
+      .section-heading p { font-size: 14px; }
+      .meal-toolbar { align-items: flex-start; flex-direction: column; }
+      .filters { gap: 7px; }
+      .filter-button { min-height: 43px; padding: 8px 13px; font-size: 15px; }
+      .meal-grid { grid-template-columns: 1fr; gap: 12px; }
+      .meal-card { min-height: auto; padding: 18px; }
+      .support-grid { margin-top: 31px; gap: 14px; }
+      .support-card { padding: 21px 18px; }
+      .support-card h2 { font-size: 24px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav shell" aria-label="Main navigation">
+      <a class="brand" href="#" aria-label="Lowspark home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M19.7 4.3c-5.1-.4-9.3.7-11.7 3.1-2.1 2.1-2.1 5.2-.2 7.1 1.9 1.9 5 1.9 7.1-.2 2.4-2.4 3.5-6.6 3.1-10Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M5 20c2-4.6 5.5-8.1 10-10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        Lowspark
+      </a>
+      <div class="nav-links">
+        <a href="#meals">Meals</a>
+        <a href="#tips">Cooking tips</a>
+        <a href="#groceries">Groceries</a>
+      </div>
+      <button class="install-button" id="install-button" type="button" aria-controls="install-message">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 16v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Install app
+      </button>
+    </nav>
+    <p class="install-message shell" id="install-message" role="status" hidden></p>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Good food, gentle choices</p>
+        <h1 id="hero-title">A little more care at every meal.</h1>
+        <p>Simple, comforting Indian meals with less salt and plenty of flavour.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="hero-bowl">🥣</div></div>
+    </section>
+
+    <p class="welcome-line"><span class="sun" aria-hidden="true">☀</span> <strong>A fresh start</strong> &nbsp; Small, tasty steps make a difference.</p>
+
+    <section id="meals" aria-labelledby="meals-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="meals-title">Meals made with care</h2>
+          <p>Comforting favourites, thoughtfully prepared.</p>
+        </div>
+      </div>
+      <div class="meal-toolbar">
+        <div class="filters" role="group" aria-label="Filter meals by time of day">
+          <button class="filter-button" type="button" data-filter="all" aria-pressed="true">All meals</button>
+          <button class="filter-button" type="button" data-filter="breakfast" aria-pressed="false">Breakfast</button>
+          <button class="filter-button" type="button" data-filter="lunch" aria-pressed="false">Lunch</button>
+          <button class="filter-button" type="button" data-filter="dinner" aria-pressed="false">Dinner</button>
+        </div>
+        <button class="filter-button saved-filter" type="button" id="saved-filter" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.8 8.8c0 4.4-8.8 10-8.8 10s-8.8-5.6-8.8-10a4.5 4.5 0 0 1 8.8-1.2 4.5 4.5 0 0 1 8.8 1.2Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Favourites <span id="favourite-count">0</span>
+        </button>
+      </div>
+      <div class="meal-grid" id="meal-grid" aria-live="polite"></div>
+    </section>
+
+    <div class="support-grid">
+      <section class="support-card" id="tips" aria-labelledby="tips-title">
+        <h2 id="tips-title">A few kitchen tips</h2>
+        <p class="card-intro">Little flavour boosts, without reaching for the salt.</p>
+        <div class="tip-list">
+          <div class="tip">
+            <span class="tip-icon" aria-hidden="true">🍋</span>
+            <p><strong>Brighten with a squeeze</strong>Lemon juice adds a fresh, lively taste to dal, soup and vegetables.</p>
+          </div>
+          <div class="tip">
+            <span class="tip-icon" aria-hidden="true">🌿</span>
+            <p><strong>Let herbs do the work</strong>Try fresh coriander, mint, ginger or roasted cumin for extra flavour.</p>
+          </div>
+          <div class="tip">
+            <span class="tip-icon" aria-hidden="true">🥄</span>
+            <p><strong>Taste before adding salt</strong>Packaged foods and pickles can already contain plenty of salt.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="support-card" id="groceries" aria-labelledby="groceries-title">
+        <h2 id="groceries-title">My grocery list</h2>
+        <p class="card-intro">Add what you need, then tick it off as you shop.</p>
+        <form class="grocery-form" id="grocery-form">
+          <label for="grocery-input" class="visually-hidden">Add a grocery item</label>
+          <input class="grocery-input" id="grocery-input" name="item" type="text" maxlength="60" placeholder="Add an item…" autocomplete="off" required>
+          <button class="add-button" type="submit">Add item</button>
+        </form>
+        <ul class="grocery-list" id="grocery-list" aria-label="Grocery items"></ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell"><p>Made with care. For personal nutrition advice, please speak with your doctor.</p></div>
+  </footer>
+
+  <style>
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+  <script>
+    const meals = [
+      { id: "soft-idli", name: "Soft idli & chutney", category: "breakfast", icon: "🥥", description: "Steamed idli with fresh coconut chutney.", time: "20 min", sodium: "Low salt" },
+      { id: "vegetable-upma", name: "Vegetable upma", category: "breakfast", icon: "🥣", description: "Soft semolina with peas, carrot and ginger.", time: "25 min", sodium: "Low salt" },
+      { id: "curd-rice", name: "Cool curd rice", category: "lunch", icon: "🍚", description: "Gentle rice with yoghurt and cucumber.", time: "15 min", sodium: "Low salt" },
+      { id: "moong-dal", name: "Moong dal & rice", category: "lunch", icon: "🍛", description: "Comforting yellow dal with a hint of cumin.", time: "30 min", sodium: "Low salt" },
+      { id: "vegetable-soup", name: "Vegetable soup", category: "dinner", icon: "🥕", description: "A warm bowl of seasonal vegetables and herbs.", time: "30 min", sodium: "Low salt" },
+      { id: "soft-khichdi", name: "Soft vegetable khichdi", category: "dinner", icon: "🥘", description: "Mellow rice and lentils with soft vegetables.", time: "35 min", sodium: "Low salt" }
+    ];
+
+    const defaultGroceries = [
+      { name: "Fresh coriander", checked: false },
+      { name: "Lemons", checked: false },
+      { name: "Plain yoghurt", checked: false }
+    ];
+
+    const readSaved = (key, fallback) => {
+      const saved = localStorage.getItem(key);
+      if (saved === null) return fallback;
+      const parsed = JSON.parse(saved);
+      return Array.isArray(parsed) ? parsed : fallback;
+    };
+
+    let favourites = readSaved("lowspark-favourites", []);
+    let groceries = readSaved("lowspark-groceries", defaultGroceries);
+    let activeCategory = "all";
+    let showFavourites = false;
+
+    const mealGrid = document.getElementById("meal-grid");
+    const favouriteCount = document.getElementById("favourite-count");
+    const savedFilter = document.getElementById("saved-filter");
+    const heartIcon = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.8 8.8c0 4.4-8.8 10-8.8 10s-8.8-5.6-8.8-10a4.5 4.5 0 0 1 8.8-1.2 4.5 4.5 0 0 1 8.8 1.2Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+    function renderMeals() {
+      const visibleMeals = meals.filter((meal) =>
+        (activeCategory === "all" || meal.category === activeCategory) &&
+        (!showFavourites || favourites.includes(meal.id))
+      );
+
+      favouriteCount.textContent = String(favourites.length);
+      mealGrid.replaceChildren();
+
+      if (visibleMeals.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "empty-state";
+        empty.textContent = showFavourites
+          ? "No favourites yet. Tap a heart on any meal to save it here."
+          : "No meals to show.";
+        mealGrid.append(empty);
+        return;
+      }
+
+      visibleMeals.forEach((meal) => {
+        const card = document.createElement("article");
+        card.className = "meal-card";
+        card.innerHTML = `
+          <div class="meal-card-top">
+            <span class="meal-icon" aria-hidden="true">${meal.icon}</span>
+            <button class="heart-button" type="button" aria-label="${favourites.includes(meal.id) ? "Remove" : "Save"} ${meal.name} ${favourites.includes(meal.id) ? "from" : "to"} favourites" aria-pressed="${favourites.includes(meal.id)}">
+              ${heartIcon}
+            </button>
+          </div>
+          <h3>${meal.name}</h3>
+          <p class="meal-description">${meal.description}</p>
+          <div class="meal-meta"><span>${meal.time}</span><span class="salt-badge">${meal.sodium}</span></div>
+        `;
+        const heartButton = card.querySelector(".heart-button");
+        heartButton.addEventListener("click", () => {
+          if (favourites.includes(meal.id)) {
+            favourites = favourites.filter((id) => id !== meal.id);
+          } else {
+            favourites = [...favourites, meal.id];
+          }
+          localStorage.setItem("lowspark-favourites", JSON.stringify(favourites));
+          renderMeals();
+        });
+        mealGrid.append(card);
+      });
+    }
+
+    document.querySelectorAll("[data-filter]").forEach((button) => {
+      button.addEventListener("click", () => {
+        activeCategory = button.dataset.filter;
+        document.querySelectorAll("[data-filter]").forEach((filterButton) => {
+          filterButton.setAttribute("aria-pressed", String(filterButton === button));
+        });
+        renderMeals();
+      });
+    });
+
+    savedFilter.addEventListener("click", () => {
+      showFavourites = !showFavourites;
+      savedFilter.setAttribute("aria-pressed", String(showFavourites));
+      renderMeals();
+    });
+
+    const groceryList = document.getElementById("grocery-list");
+    const groceryForm = document.getElementById("grocery-form");
+    const groceryInput = document.getElementById("grocery-input");
+
+    function renderGroceries() {
+      groceryList.replaceChildren();
+      groceries.forEach((item, index) => {
+        const row = document.createElement("li");
+        const label = document.createElement("label");
+        const checkbox = document.createElement("input");
+        const name = document.createElement("span");
+        row.className = "grocery-item";
+        checkbox.type = "checkbox";
+        checkbox.checked = item.checked;
+        checkbox.setAttribute("aria-label", `${item.checked ? "Uncheck" : "Check"} ${item.name}`);
+        name.textContent = item.name;
+        checkbox.addEventListener("change", () => {
+          groceries[index].checked = checkbox.checked;
+          localStorage.setItem("lowspark-groceries", JSON.stringify(groceries));
+          renderGroceries();
+        });
+        label.append(checkbox, name);
+        row.append(label);
+        groceryList.append(row);
+      });
+    }
+
+    groceryForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const name = groceryInput.value.trim();
+      if (!name) {
+        groceryInput.focus();
+        return;
+      }
+      groceries.push({ name, checked: false });
+      localStorage.setItem("lowspark-groceries", JSON.stringify(groceries));
+      groceryInput.value = "";
+      renderGroceries();
+      groceryInput.focus();
+    });
+
+      const installButton = document.getElementById("install-button");
+      const installMessage = document.getElementById("install-message");
+      let installPrompt = null;
+
+      function showInstallMessage(message) {
+        installMessage.textContent = message;
+        installMessage.hidden = false;
+      }
+
+      window.addEventListener("beforeinstallprompt", (event) => {
+        event.preventDefault();
+        installPrompt = event;
+      });
+
+      window.addEventListener("appinstalled", () => {
+        installPrompt = null;
+        installButton.hidden = true;
+        showInstallMessage("Lowspark is installed. You can open it from your home screen.");
+      });
+
+      if (window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true) {
+        installButton.hidden = true;
+      }
+
+      installButton.addEventListener("click", async () => {
+        if (location.protocol === "file:" || !window.isSecureContext) {
+          showInstallMessage("Install and offline access require a secure website (HTTPS) or localhost.");
+          return;
+        }
+
+        if (installPrompt) {
+          installPrompt.prompt();
+          const result = await installPrompt.userChoice;
+          installPrompt = null;
+          if (result.outcome === "accepted") {
+            showInstallMessage("Lowspark is being added to your device.");
+          }
+          return;
+        }
+
+        const isAppleMobile = /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+          (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+        showInstallMessage(isAppleMobile
+          ? "To add Lowspark to your Home Screen, tap Share in your browser, then choose Add to Home Screen."
+          : "Open your browser menu and choose Install app or Add to Home Screen.");
+      });
+
+      if ("serviceWorker" in navigator && location.protocol !== "file:") {
+        navigator.serviceWorker.register("./service-worker.js")
+          .then(() => navigator.serviceWorker.ready)
+          .catch((error) => {
+            console.error("Lowspark offline support could not start.", error);
+            showInstallMessage("Offline support could not start. Please refresh while connected and try again.");
+          });
+      } else if (location.protocol !== "file:") {
+        showInstallMessage("This browser does not support offline use. Please try a current browser.");
+      }
+
+    renderMeals();
+    renderGroceries();
+  </script>
+</body>
+</html>

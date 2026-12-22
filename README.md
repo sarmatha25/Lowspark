@@ -1,5 +1,9 @@
 # Lowspark
 
+## Live app
+
+Open [Lowspark on GitHub Pages](https://sarmatha25.github.io/Lowspark/).
+
 ## App details
 
 - **App ID:** LOWSPARK-001
